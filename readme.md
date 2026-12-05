@@ -61,7 +61,7 @@ The project uses a relational MySQL database with two main tables:
 
 The tables are connected through the `submitted_by` foreign key.
 
-SQL setup data is included in `Express-API-server.sql`.
+The database structure and SQL dump are included in `Express-API-server.sql`.
 
 ## Getting started
 
@@ -69,33 +69,49 @@ SQL setup data is included in `Express-API-server.sql`.
 
 - Node.js and npm
 - MySQL
+- A MySQL client such as MySQL Workbench
 
 ### Installation
 
 1. Clone the repository:
 
-   `git clone https://github.com/annikaeld/news-platform-api.git`
+   ```bash
+   git clone https://github.com/annikaeld/news-platform-api.git
+   cd news-platform-api
+   ```
 
 2. Install dependencies:
 
-   `npm install`
+   ```bash
+   npm install
+   ```
 
-3. Create and configure a MySQL database. Use `Express-API-server.sql` as the supplied SQL reference.
+3. Set up the database:
 
-4. Copy `.env.example` to `.env` and configure the database connection and JWT secret:
+   Open MySQL Workbench (or another MySQL client) and import `Express-API-server.sql`.
+
+   The SQL file creates the database `express_api_project` and its tables.
+
+4. Configure environment variables:
+
+   Copy `.env.example` to `.env` and update the connection details and JWT secret:
 
    ```env
    DB_HOST=localhost
    DB_USER=your_username
    DB_PASSWORD=your_password
-   DB_NAME=your_database
+   DB_NAME=express_api_project
    JWT_SECRET=your_secret
    PORT=3000
    ```
 
+   Replace the example values with your local MySQL credentials and a secure JWT secret.
+
 5. Start the development server:
 
-   `npm run dev`
+   ```bash
+   npm run dev
+   ```
 
 The API runs on `http://localhost:3000` by default.
 
@@ -113,7 +129,7 @@ The original project was developed as a backend-only application.
 
 I later experimented with AI agents to generate a frontend that could demonstrate the API in a browser.
 
-The frontend is AI-generated and is not presented as my own frontend implementation. My main contribution to this project is the backend.
+I designed and implemented the original backend, while the experimental frontend was generated using AI agents.
 
 [Explore the experimental frontend branch](https://github.com/annikaeld/news-platform-api/tree/with-agents)
 
