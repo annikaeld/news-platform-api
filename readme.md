@@ -123,6 +123,13 @@ The API runs on `http://localhost:3000` by default.
 | `npm run build` | Compile TypeScript |
 | `npm start` | Run the compiled application |
 
+## Test Credentials (local development only)
+
+Use these for manual testing in Postman or Swagger:
+
+- Email: `ken@barbiegirl.com`
+- Password: `ImjustKen`
+
 ## Experimental frontend
 
 The original project was developed as a backend-only application.
