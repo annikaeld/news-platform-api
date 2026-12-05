@@ -131,8 +131,6 @@ I later experimented with AI agents to generate a frontend that could demonstrat
 
 I designed and implemented the original backend, while the experimental frontend was generated using AI agents.
 
-[Explore the experimental frontend branch](https://github.com/annikaeld/news-platform-api/tree/with-agents)
-
 ## What I learned
 
 Building the API gave me a better understanding of how authentication, database queries, middleware and routing work together.
