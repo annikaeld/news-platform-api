@@ -1,8 +1,8 @@
 {
-  "name": "development-platforms-ca",
+  "name": "news-platform-api",
   "version": "1.0.0",
-  "description": "Build a news platform where users can browse and submit news articles. Build a REST API with Express with no frontend required.",
-  "main": "index.js",
+  "description": "A REST API for a news publishing platform, built with Express, TypeScript and MySQL. Includes JWT authentication, user management and article publishing.",
+  "main": "dist/index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
@@ -10,16 +10,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/annikaeld/development-platforms-ca.git"
+    "url": "git+https://github.com/annikaeld/news-platform-api.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "bugs": {
-    "url": "https://github.com/annikaeld/development-platforms-ca/issues"
+    "url": "https://github.com/annikaeld/news-platform-api/issues"
   },
-  "homepage": "https://github.com/annikaeld/development-platforms-ca#readme",
+  "homepage": "https://github.com/annikaeld/news-platform-api#readme",
   "dependencies": {
     "bcrypt": "^6.0.0",
     "dotenv": "^17.3.1",
