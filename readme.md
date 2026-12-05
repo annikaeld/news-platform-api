@@ -74,6 +74,8 @@ The tables are connected through the `submitted_by` foreign key.
 
 The database structure and SQL dump are included in `Express-API-server.sql`.
 
+Deployment status: This project is not deployed. The backend and experimental frontend can be run locally by following the instructions below.
+
 ## Getting started
 
 ### Prerequisites
