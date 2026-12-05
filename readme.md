@@ -1,39 +1,48 @@
-# News Platform API
+# News Platform API — Experimental Frontend
 
-A REST API for a news publishing platform, built with Express, TypeScript and MySQL.
+An experimental full-stack news platform combining my original Express and TypeScript backend with an AI-generated frontend.
 
-The API allows users to browse articles, register an account, log in and publish their own articles. Authentication is handled with JSON Web Tokens (JWT), while MySQL stores user and article data.
+The backend handles user registration, authentication, article publishing and database operations. The frontend was generated using AI agents to explore how an existing REST API could be turned into a usable web application.
 
-This project was developed as part of my Development Platforms coursework at Noroff.
+**My work:** Backend architecture, API development, authentication, validation and MySQL integration.
 
-## Why I built it
+**AI-generated:** Frontend interface, including HTML, CSS and client-side JavaScript.
 
-As a frontend development student, I wanted to understand more of what happens behind the interfaces I build.
+This experiment builds on my Development Platforms coursework at Noroff.
 
-I had previously studied SQL and chose to build a custom REST API rather than use a ready-made backend service. This gave me an opportunity to work directly with databases, authentication, server-side validation and API architecture.
+## About the experiment
 
-I particularly enjoyed seeing how the different parts of the system connected. Building the API felt like solving a puzzle where each piece had a specific role.
+The original assignment was to build a REST API without a frontend.
+
+After completing the backend, I wanted to explore how AI agents could generate a user interface around an existing API.
+
+Rather than building another frontend myself, I used the experiment to explore AI-assisted development while keeping the distinction between my own implementation and the generated code clear.
 
 ## Tech stack
 
-- **Backend:** Node.js, Express 5, TypeScript
-- **Database:** MySQL, mysql2
-- **Authentication:** JWT, bcrypt
-- **Validation:** Zod
-- **API documentation:** Swagger / OpenAPI
-- **Development tools:** Git, GitHub, Postman
+**Backend**
+- Node.js, Express 5, TypeScript
+- MySQL, mysql2
+- JWT authentication, bcrypt
+- Zod validation
+- Swagger / OpenAPI
+
+**Frontend**
+- HTML
+- CSS
+- JavaScript
+- AI-generated implementation
 
 ## Features
 
-- Public access to published articles
-- User registration and login
-- Password hashing with bcrypt
+- Browse published news articles
+- Register a user account
+- Log in using email and password
+- Create articles as an authenticated user
 - JWT-based authentication
-- Protected article creation
-- Request validation
-- Parameterized SQL queries
-- Error handling with HTTP status codes
-- Interactive API documentation with Swagger
+- Server-side request validation
+- MySQL database integration
+- Interactive API documentation
 
 ## API endpoints
 
@@ -48,16 +57,16 @@ Protected requests require an `Authorization: Bearer <token>` header.
 
 ### API documentation
 
-When the server is running locally, the interactive Swagger documentation is available at:
+Swagger documentation is available when the backend is running:
 
 `http://localhost:3000/api-docs`
 
 ## Database
 
-The project uses a relational MySQL database with two main tables:
+The application uses a relational MySQL database with two main tables:
 
 - `users` — account details and hashed passwords
-- `articles` — published content, categories, submission dates and references to authors
+- `articles` — article content, categories, timestamps and author references
 
 The tables are connected through the `submitted_by` foreign key.
 
@@ -70,14 +79,16 @@ The database structure and SQL dump are included in `Express-API-server.sql`.
 - Node.js and npm
 - MySQL
 - A MySQL client such as MySQL Workbench
+- A local web server such as VS Code Live Server
 
 ### Installation
 
-1. Clone the repository:
+1. Clone the repository and switch to the experimental branch:
 
    ```bash
    git clone https://github.com/annikaeld/news-platform-api.git
    cd news-platform-api
+   git switch with-agents
    ```
 
 2. Install dependencies:
@@ -88,13 +99,13 @@ The database structure and SQL dump are included in `Express-API-server.sql`.
 
 3. Set up the database:
 
-   Open MySQL Workbench (or another MySQL client) and import `Express-API-server.sql`.
+   Import `Express-API-server.sql` using MySQL Workbench or another MySQL client.
 
    The SQL file creates the database `express_api_project` and its tables.
 
 4. Configure environment variables:
 
-   Copy `.env.example` to `.env` and update the connection details and JWT secret:
+   Copy `.env.example` to `.env` and update your MySQL credentials and JWT secret:
 
    ```env
    DB_HOST=localhost
@@ -105,15 +116,17 @@ The database structure and SQL dump are included in `Express-API-server.sql`.
    PORT=3000
    ```
 
-   Replace the example values with your local MySQL credentials and a secure JWT secret.
-
-5. Start the development server:
+5. Start the backend:
 
    ```bash
    npm run dev
    ```
 
-The API runs on `http://localhost:3000` by default.
+6. Start the frontend:
+
+   Open `index.html` using a local development server such as VS Code Live Server.
+
+   The frontend is configured to communicate with the API at `http://localhost:3000`.
 
 ### Available scripts
 
@@ -123,30 +136,22 @@ The API runs on `http://localhost:3000` by default.
 | `npm run build` | Compile TypeScript |
 | `npm start` | Run the compiled application |
 
-## Experimental frontend
+## Original backend project
 
-The original project was developed as a backend-only application.
+The backend was originally developed as a standalone REST API.
 
-I later experimented with AI agents to generate a frontend that could demonstrate the API in a browser.
+I chose to work directly with Express and MySQL to better understand how authentication, databases, middleware and API routes work together.
 
-I designed and implemented the original backend, while the experimental frontend was generated using AI agents.
+Building the backend gave me practical experience with the infrastructure that frontend applications depend on.
 
-## What I learned
+The `main` branch preserves the original backend-focused version of the project.
 
-Building the API gave me a better understanding of how authentication, database queries, middleware and routing work together.
+## AI usage and project ownership
 
-One of the main challenges was debugging issues across different parts of the application. Small configuration errors could prevent the entire system from working, which required a more systematic approach to troubleshooting.
+The frontend in this experimental branch was generated using AI agents.
 
-The project also helped me understand the trade-offs between building a custom backend and using a managed service such as Supabase.
+The original backend was designed and implemented by me. During backend development, GitHub Copilot (GPT-5.3-Codex) was used in ASK mode for concept explanations, debugging guidance and documentation support.
 
-A custom API gives me more control over the implementation, but also introduces responsibility for security, maintenance and infrastructure.
+The purpose of this branch is to demonstrate the backend through a working interface and document an experiment with AI-assisted frontend generation.
 
-As someone primarily working with frontend development, I found this particularly valuable. It changed how I think about the systems that frontend applications communicate with.
-
-## AI usage
-
-GitHub Copilot (GPT-5.3-Codex) was used in ASK mode for concept explanations, debugging guidance and documentation support during the original backend project.
-
-The experimental frontend in the `with-agents` branch was generated using AI agents.
-
-For details about AI assistance during the backend project, see [AI-usage.md](AI-usage.md).
+Documentation of AI assistance during the original backend development is available in [AI-usage.md on the main branch](https://github.com/annikaeld/news-platform-api/blob/main/AI-usage.md).
