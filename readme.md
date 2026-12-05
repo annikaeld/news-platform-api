@@ -1,3 +1,5 @@
+<img width="898" height="591" alt="News platform frontend" src="https://github.com/user-attachments/assets/3e93be87-92d7-4f51-a6fb-cd030f6d1d84" />
+
 # News Platform API — Experimental Frontend
 
 An experimental full-stack news platform combining my original Express and TypeScript backend with an AI-generated frontend.
