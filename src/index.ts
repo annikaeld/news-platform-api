@@ -13,9 +13,9 @@ const swaggerOptions = {
   definition: {
     openapi: "3.0.0",
     info: {
-      title: "Dev platforms API",
+      title: "News Platform API",
       version: "1.0.0",
-      description: "A simple API for managing users and posts",
+      description: "A REST API for a news publishing platform",
     },
     servers: [{ url: `http://localhost:${PORT}` }],
     components: {

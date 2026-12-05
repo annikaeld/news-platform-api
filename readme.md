@@ -37,12 +37,12 @@ I particularly enjoyed seeing how the different parts of the system connected. B
 
 ## API endpoints
 
-| Method | Endpoint | Access | Description |
-|---|---|---|---|
-| POST | `/auth/register` | Public | Register a user |
-| POST | `/auth/login` | Public | Log in and receive a JWT |
-| GET | `/articles` | Public | Retrieve articles |
-| POST | `/articles` | Authenticated | Create an article |
+| Method | Endpoint         | Access        | Description              |
+| ------ | ---------------- | ------------- | ------------------------ |
+| POST   | `/auth/register` | Public        | Register a user          |
+| POST   | `/auth/login`    | Public        | Log in and receive a JWT |
+| GET    | `/articles`      | Public        | Retrieve articles        |
+| POST   | `/articles`      | Authenticated | Create an article        |
 
 Protected requests require an `Authorization: Bearer <token>` header.
 
@@ -62,6 +62,8 @@ The project uses a relational MySQL database with two main tables:
 The tables are connected through the `submitted_by` foreign key.
 
 The database structure and SQL dump are included in `Express-API-server.sql`.
+
+**Important:** The SQL dump contains `DROP TABLE IF EXISTS` statements. Import it into a dedicated local test database, as existing tables and data may be replaced.
 
 ## Getting started
 
@@ -117,18 +119,31 @@ The API runs on `http://localhost:3000` by default.
 
 ### Available scripts
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Run the development server |
-| `npm run build` | Compile TypeScript |
-| `npm start` | Run the compiled application |
+| Command         | Description                  |
+| --------------- | ---------------------------- |
+| `npm run dev`   | Run the development server   |
+| `npm run build` | Compile TypeScript           |
+| `npm start`     | Run the compiled application |
 
-## Test Credentials (local development only)
+### Testing authentication with Swagger
 
-Use these for manual testing in Postman or Swagger:
+You can use Swagger to test the complete authentication flow locally.
+
+1. Start the API with `npm run dev`.
+2. Open `http://localhost:3000/api-docs` in your browser.
+3. Use `POST /auth/login` with the test credentials below.
+4. Copy the JWT token from the response.
+5. Click **Authorize** in Swagger and paste the token.
+6. Use `POST /articles` to publish a new article.
+
+You can also try publishing an article without authentication to verify that the protected endpoint rejects unauthorized requests.
+
+**Test credentials (local development only)**
 
 - Email: `ken@barbiegirl.com`
 - Password: `ImjustKen`
+
+The test user is included in the supplied SQL database dump.
 
 ## Experimental frontend
 
