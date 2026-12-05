@@ -1,164 +1,154 @@
-# Description
+# News Platform API
 
-Build a news platform where users can browse and submit news articles. Built as a REST API with Express with no frontend required.
+A REST API for a news publishing platform, built with Express, TypeScript and MySQL.
 
-## Public Access:
+The API allows users to browse articles, register an account, log in and publish their own articles. Authentication is handled with JSON Web Tokens (JWT), while MySQL stores user and article data.
 
-- Anyone can view the list of news articles
-- Articles display title, body, category, and submission date
+This project was developed as part of my Development Platforms coursework at Noroff.
 
-## User Authentication:
+## Why I built it
 
-- User registration with email and password
-- User login
+As a frontend development student, I wanted to understand more of what happens behind the interfaces I build.
 
-## Article Management:
+I had previously studied SQL and chose to build a custom REST API rather than use a ready-made backend service. This gave me an opportunity to work directly with databases, authentication, server-side validation and API architecture.
 
-- Only authenticated users can submit news articles
-- Article details: title, body, category (submission date can be automatic)
-- Articles automatically tagged with submitter (logged-in user) information
+I particularly enjoyed seeing how the different parts of the system connected. Building the API felt like solving a puzzle where each piece had a specific role.
 
-# Tech Stack & Tools
+## Tech stack
 
-- Express.js with TypeScript
+- **Backend:** Node.js, Express 5, TypeScript
+- **Database:** MySQL, mysql2
+- **Authentication:** JWT, bcrypt
+- **Validation:** Zod
+- **API documentation:** Swagger / OpenAPI
+- **Development tools:** Git, GitHub, Postman
 
-- MySQL database with mysql2
+## Features
 
-- JWT authentication with bcrypt password hashing
+- Public access to published articles
+- User registration and login
+- Password hashing with bcrypt
+- JWT-based authentication
+- Protected article creation
+- Request validation
+- Parameterized SQL queries
+- Error handling with HTTP status codes
+- Interactive API documentation with Swagger
 
-- Basic validation
+## API endpoints
 
-- Simple error handling
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| POST | `/auth/register` | Public | Register a user |
+| POST | `/auth/login` | Public | Log in and receive a JWT |
+| GET | `/articles` | Public | Retrieve articles |
+| POST | `/articles` | Authenticated | Create an article |
 
-# Key Implementation Requirements:
+Protected requests require an `Authorization: Bearer <token>` header.
 
-- Use Express Router to organise endpoints
-- Implement JWT authentication middleware
-- The create article route must be protected by authentication
-- Include proper error handling and status codes
-- Use parameterised queries for SQL injection prevention
+### API documentation
 
-# Required Endpoints:
+When the server is running locally, the interactive Swagger documentation is available at:
 
-- POST /auth/register - User registration
+`http://localhost:3000/api-docs`
 
-```JSON
-{
-  "email": "user@example.com",
-  "password": "securepassword"
-}
-```
+## Database
 
-- POST /auth/login - User login (returns JWT)
+The project uses a relational MySQL database with two main tables:
 
-```JSON
-{
-  "email": "user@example.com",
-  "password": "securepassword"
-}
-```
+- `users` — account details and hashed passwords
+- `articles` — published content, categories, submission dates and references to authors
 
-- GET /articles - View all articles (public access)
+The tables are connected through the `submitted_by` foreign key.
 
-Example request: `GET /articles`
+The database structure and SQL dump are included in `Express-API-server.sql`.
 
-- POST /articles - Submit new article (protected, requires JWT)
+## Getting started
 
-```json
-{
-  "title": "Ken strikes again",
-  "body": "Barbieland is buzzing after Ken organized the first-ever Beach Leadership Summit.",
-  "category": "Entertainment"
-}
-```
+### Prerequisites
 
-Note: Add `Authorization: Bearer <token>` to the request header.
+- Node.js and npm
+- MySQL
+- A MySQL client such as MySQL Workbench
 
-# Database Tables:
+### Installation
 
-```SQL
-CREATE TABLE users (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  email VARCHAR(255) NOT NULL UNIQUE,
-  password_hash VARCHAR(255) NOT NULL,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-```
+1. Clone the repository:
 
-```SQL
-CREATE TABLE articles (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  title VARCHAR(255) NOT NULL,
-  body TEXT NOT NULL,
-  category VARCHAR(100),
-  submitted_by INT,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (submitted_by) REFERENCES users(id)
-);
-```
-
-# Setup
-
-1. Copy `.env.example` to `.env` and fill in your values:
-
-```bash
-Copy-Item .env.example .env
-```
+   ```bash
+   git clone https://github.com/annikaeld/news-platform-api.git
+   cd news-platform-api
+   ```
 
 2. Install dependencies:
 
-```bash
-npm install
-```
+   ```bash
+   npm install
+   ```
 
-3. Run the application:
+3. Set up the database:
 
-```bash
-npm run dev
-```
+   Open MySQL Workbench (or another MySQL client) and import `Express-API-server.sql`.
 
-## Scripts
+   The SQL file creates the database `express_api_project` and its tables.
 
-- **`npm run dev`**: Starts the server in development mode with auto-reloading
-- **`npm run build`**: Compiles TypeScript code to JavaScript
-- **`npm start`**: Runs the compiled JavaScript code (for production)
+4. Configure environment variables:
 
-## Swagger
+   Copy `.env.example` to `.env` and update the connection details and JWT secret:
 
-Swagger is used for documentation of API-endpoints
+   ```env
+   DB_HOST=localhost
+   DB_USER=your_username
+   DB_PASSWORD=your_password
+   DB_NAME=express_api_project
+   JWT_SECRET=your_secret
+   PORT=3000
+   ```
 
-- http://localhost:<PORT>/api-docs/
-- example: http://localhost:3000/api-docs
+   Replace the example values with your local MySQL credentials and a secure JWT secret.
 
-## Test Credentials (local development only)
+5. Start the development server:
 
-Use these for manual testing in Postman:
+   ```bash
+   npm run dev
+   ```
 
-- Email: `ken@barbiegirl.com`
-- Password: `ImjustKen`
+The API runs on `http://localhost:3000` by default.
 
-# Motivation
+### Available scripts
 
-I chose to build API endpoints using SQL because I previously completed a course on SQL queries, and this project allows me to build on that knowledge. This gives me a better understanding of the infrastructure behind a web application and how the backend and frontend interact. In this way I can learn how a back-end system actually works.
+| Command | Description |
+|---|---|
+| `npm run dev` | Run the development server |
+| `npm run build` | Compile TypeScript |
+| `npm start` | Run the compiled application |
 
-What I liked about the development process is that it feels like solving a puzzle where every piece has its place. It is very satisfying when the different parts of the system finally work together.
+## Experimental frontend
 
-What I found most difficult was when something broke and I had to track down the exact mistake that caused the problem. Debugging can take time, especially when the issue is caused by a small typo or configuration error.
+The original project was developed as a backend-only application.
 
-The part I enjoyed the least was spending long periods searching for small mistakes. However, tools such as AI assistants and error messages helped identify these issues more quickly.
+I later experimented with AI agents to generate a frontend that could demonstrate the API in a browser.
 
-Supabase would be ready to use instantly and would not require as much coding to set up. It is also cloud-based and accessible to everyone, meaning the infrastructure is managed by the platform. However, this would also mean being limited to the features provided by Supabase, whereas with Express I have full control and can implement any logic required.
+I designed and implemented the original backend, while the experimental frontend was generated using AI agents.
 
-What I think is the main benefit of a custom API is that you are in total control of what is implemented, and I find it fun to manage a database. However, if this were my job, my main concern would probably be security and the risk of putting everything on one server. In terms of maintenance, Supabase would require very little maintenance, while an Express server requires you to update and manage security yourself. Developing a custom API also provides a deeper understanding of how backend systems work, including authentication, database queries, and server logic.
+[Explore the experimental frontend branch](https://github.com/annikaeld/news-platform-api/tree/with-agents)
 
-## AI Assistance Disclosure
+## What I learned
 
-This project used **GitHub Copilot (GPT-5.3-Codex)** only in ASK mode as a tutoring assistant for:
+Building the API gave me a better understanding of how authentication, database queries, middleware and routing work together.
 
-- concept explanations (Express middleware, JWT, validation),
-- debugging guidance,
-- documentation support.
+One of the main challenges was debugging issues across different parts of the application. Small configuration errors could prevent the entire system from working, which required a more systematic approach to troubleshooting.
 
-I reviewed, understood, and edited all implementation decisions and final code.
+The project also helped me understand the trade-offs between building a custom backend and using a managed service such as Supabase.
 
-Detailed AI usage and citation log: **`AI-usage.md`**.
+A custom API gives me more control over the implementation, but also introduces responsibility for security, maintenance and infrastructure.
+
+As someone primarily working with frontend development, I found this particularly valuable. It changed how I think about the systems that frontend applications communicate with.
+
+## AI usage
+
+GitHub Copilot (GPT-5.3-Codex) was used in ASK mode for concept explanations, debugging guidance and documentation support during the original backend project.
+
+The experimental frontend in the `with-agents` branch was generated using AI agents.
+
+For details about AI assistance during the backend project, see [AI-usage.md](AI-usage.md).
