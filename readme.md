@@ -23,6 +23,7 @@ Rather than building another frontend myself, I used the experiment to explore A
 ## Tech stack
 
 **Backend**
+
 - Node.js, Express 5, TypeScript
 - MySQL, mysql2
 - JWT authentication, bcrypt
@@ -30,6 +31,7 @@ Rather than building another frontend myself, I used the experiment to explore A
 - Swagger / OpenAPI
 
 **Frontend**
+
 - HTML
 - CSS
 - JavaScript
@@ -48,12 +50,12 @@ Rather than building another frontend myself, I used the experiment to explore A
 
 ## API endpoints
 
-| Method | Endpoint | Access | Description |
-|---|---|---|---|
-| POST | `/auth/register` | Public | Register a user |
-| POST | `/auth/login` | Public | Log in and receive a JWT |
-| GET | `/articles` | Public | Retrieve articles |
-| POST | `/articles` | Authenticated | Create an article |
+| Method | Endpoint         | Access        | Description              |
+| ------ | ---------------- | ------------- | ------------------------ |
+| POST   | `/auth/register` | Public        | Register a user          |
+| POST   | `/auth/login`    | Public        | Log in and receive a JWT |
+| GET    | `/articles`      | Public        | Retrieve articles        |
+| POST   | `/articles`      | Authenticated | Create an article        |
 
 Protected requests require an `Authorization: Bearer <token>` header.
 
@@ -134,11 +136,31 @@ Deployment status: This project is not deployed. The backend and experimental fr
 
 ### Available scripts
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Run the development server |
-| `npm run build` | Compile TypeScript |
-| `npm start` | Run the compiled application |
+| Command         | Description                  |
+| --------------- | ---------------------------- |
+| `npm run dev`   | Run the development server   |
+| `npm run build` | Compile TypeScript           |
+| `npm start`     | Run the compiled application |
+
+### Testing authentication with Swagger
+
+You can test the authentication and article publishing flow locally using Swagger.
+
+1. Start the backend with `npm run dev`.
+2. Open `http://localhost:3000/api-docs`.
+3. Use `POST /auth/login` with the test credentials below.
+4. Copy the JWT token returned by the API.
+5. Click **Authorize** in Swagger and enter the token.
+6. Use `POST /articles` to publish an article.
+
+**Test credentials (local development only)**
+
+- Email: `ken@barbiegirl.com`
+- Password: `ImjustKen`
+
+The test user is included in the SQL dump provided with the repository.
+
+**Note:** This project is not deployed. Running the backend and testing authentication requires a local MySQL database configured using `Express-API-server.sql`.
 
 ## Original backend project
 
